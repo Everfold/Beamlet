@@ -37,7 +37,7 @@ pkgs.mkShell rec {
     natscli
   ];
 
-  env = with pkgs; rec {
+  env = with pkgs; {
     LD_LIBRARY_PATH = lib.makeLibraryPath buildInputs;
     RUST_SRC_PATH = "${rustToolchain}/lib/rustlib/src/rust/library";
   };
