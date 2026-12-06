@@ -4,6 +4,13 @@ mod session;
 /// 应用 RON 配置的首次创建, 加载与语义校验, 不迁移已有文件.
 mod settings;
 
+#[cfg(not(target_env = "msvc"))]
+use tikv_jemallocator::Jemalloc;
+
+#[cfg(not(target_env = "msvc"))]
+#[global_allocator]
+static GLOBAL: Jemalloc = Jemalloc;
+
 use settings::{Color, Settings};
 use std::process::ExitCode;
 use tracing::{Instrument, error, info_span};

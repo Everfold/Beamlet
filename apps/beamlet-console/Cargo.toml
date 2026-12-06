@@ -32,3 +32,6 @@ async-nats.workspace = true
 
 confy.workspace = true
 tempfile.workspace = true
+
+[target.'cfg(not(target_env = "msvc"))'.dependencies]
+tikv-jemallocator.workspace = true

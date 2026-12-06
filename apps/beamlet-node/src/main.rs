@@ -12,6 +12,13 @@ mod text_reverse;
 /// Local 与 NATS 传输创建及角色端点绑定.
 mod transport;
 
+#[cfg(not(target_env = "msvc"))]
+use tikv_jemallocator::Jemalloc;
+
+#[cfg(not(target_env = "msvc"))]
+#[global_allocator]
+static GLOBAL: Jemalloc = Jemalloc;
+
 use clap::Parser;
 use settings::{Color, Settings};
 use std::{path::PathBuf, process::ExitCode};
