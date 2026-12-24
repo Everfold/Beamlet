@@ -44,14 +44,11 @@ impl fmt::Debug for Host {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Host")
             .field("options", &self.options)
-            .field(
-                "tasks",
-                &self
-                    .pending
-                    .iter()
-                    .map(|task| &task.name)
-                    .collect::<Vec<_>>(),
-            )
+            .field_with("tasks", |f| {
+                f.debug_list()
+                    .entries(self.pending.iter().map(|task| &task.name))
+                    .finish()
+            })
             .finish_non_exhaustive()
     }
 }
